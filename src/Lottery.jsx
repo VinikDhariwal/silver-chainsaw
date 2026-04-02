@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { generateTicket, sum } from "./helper";
 import Ticket from "./Ticket";
+import Button from "./Button";
 
-export default function Lottery({ n, winningSum }) {
-  const [ticket, setTicket] = useState(generateTicket(n));
-  const isWinner = sum(ticket) === winningSum;
+export default function Lottery({ n, winCondition }) {
+  let [ticket, setTicket] = useState(generateTicket(n));
 
-  const buyTicket = () => {
+  let isWinner = winCondition(sum(ticket)); // ✅ call the function with the ticket sum
+
+  let buyTicket = () => {
     setTicket(generateTicket(n));
   };
 
@@ -14,7 +16,7 @@ export default function Lottery({ n, winningSum }) {
     <div>
       <h1>Lottery Game</h1>
       <Ticket ticket={ticket} />
-      <button onClick={buyTicket}>Buy New Ticket</button>
+      <Button action={buyTicket}/>
       <h3>{isWinner && "Congratulations you won!"}</h3>
     </div>
   );
